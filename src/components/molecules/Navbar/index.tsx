@@ -1,0 +1,52 @@
+// components/Navbar.js
+import Link from 'next/link';
+import styles from './navbar.module.css'
+import { useState } from 'react';
+import { usePathname } from 'next/navigation';
+import { BurgerMenu } from '@/components/atoms';
+import { menus } from '@/config';
+
+const Navbar = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
+  const handleStatusMenuBurger = (status:boolean) => {
+    setIsOpen(status);
+  }
+
+  return (
+    <nav className="p-4 shadow-md">
+      <div className="container mx-auto flex items-center justify-between">
+        <div className="text-primary text-lg">
+          <Link href="/">
+            TestDev
+          </Link>
+        </div>
+        <div className="hidden md:flex space-x-4">
+          {
+            menus.map((menu, index) => {
+              return (
+                <Link key={index} className={["px-2 tx-primary hover:text-white", styles.bgButton, (pathname == menu.path ? styles.menuActive : '')].join(' ')} href={menu.path}> {menu.name} </Link>
+              )
+            })
+          }
+        </div>
+        <div className="md:hidden">
+          <BurgerMenu status={handleStatusMenuBurger} />
+        </div>
+      </div>
+
+      {/* Mobile Menu */}
+        <div className={["md:hidden", styles.wrapperMenuMobile, (isOpen ? styles.menuMobileShow : '' )].join(' ')}>
+          {
+            menus.map((menu, index) => {
+              return (
+                <Link key={index} className={["block px-2 py-1 mb-3 tx-primary hover:text-white", styles.bgButton, (pathname == menu.path ? styles.menuActive : '')].join(' ')} href={menu.path}> {menu.name} </Link>
+              )
+            })
+          }
+        </div>
+    </nav>
+  );
+}
+
+export default Navbar

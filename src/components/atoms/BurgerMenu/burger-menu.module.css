@@ -1,0 +1,35 @@
+.burgerMenu div{
+    background-color: #030303;
+    height: 2px;
+    width: 18px;
+    margin-bottom: 3px;
+    transition: background-color 0.1s linear;
+}
+.burgerMenu:hover div{
+    background-color: #FF2E89;
+    transition: background-color 0.1s linear;
+}
+.burgerMenu div:first-child, .burgerMenu div:last-child{
+    transition: transform 0.4s, width 0.4s linear;
+}
+.burgerMenu div:nth-child(2){
+    transition: opacity 0.4s linear;
+}
+.burgerMenu div:last-child{
+    margin-bottom: 0;
+}
+
+.burgerMenuActive div:nth-child(2){
+    opacity: 0;
+    transition: opacity 0s;
+}
+.burgerMenuActive div:first-child, .burgerMenuActive div:last-child{
+    transition: transform 0.4s, width 0.4s linear;
+    width: 20px;
+}
+.burgerMenuActive div:first-child{
+    transform: translateY(5px) rotate(45deg);
+}
+.burgerMenuActive div:last-child{
+    transform: translateY(-5px) rotate(-45deg);
+}
