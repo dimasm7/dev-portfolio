@@ -20,7 +20,7 @@
     overflow: hidden;
 }
 .menuMobileShow{
-    height: calc(100vh - 2rem - 30px - 2px);
+    height: calc(100vh - 2rem - 28px);
     transition: height 0.4s ease;
     padding-top: 1.5rem;
 }
