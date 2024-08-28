@@ -1,4 +1,4 @@
-import { Navbar } from "@/components";
+import { Banner, Navbar } from "@/components";
 import { Inter } from "next/font/google";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -6,7 +6,7 @@ const inter = Inter({ subsets: ["latin"] });
 export default function Home() {
   return (
     <>
-     <Navbar />
+     <Banner />
     </>
   );
 }
