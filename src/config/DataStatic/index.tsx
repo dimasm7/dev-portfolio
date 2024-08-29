@@ -1,3 +1,5 @@
+import { faGit, faHtml5, faCss3Alt, faPhp, faLaravel, faJs, faAngular, faReact, faNpm, faNode, faGithub, faGitlab, faBootstrap } from "@fortawesome/free-brands-svg-icons";
+
 export const menus = [
     {
       path: '/',
@@ -15,4 +17,33 @@ export const menus = [
       path: '/contact',
       name: 'Contact'
     },
-  ]
+]
+
+export const list_tech = [
+  faLaravel,
+  faPhp,
+  faAngular,
+  faReact,
+  faJs,
+  faCss3Alt,
+  faHtml5,
+  faBootstrap,
+  faNode,
+  faNpm,
+  faGit,
+  faGithub,
+  faGitlab,
+  faLaravel,
+  faPhp,
+  faAngular,
+  faReact,
+  faJs,
+  faCss3Alt,
+  faHtml5,
+  faBootstrap,
+  faNode,
+  faNpm,
+  faGit,
+  faGithub,
+  faGitlab,
+]

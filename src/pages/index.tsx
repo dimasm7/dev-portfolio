@@ -1,4 +1,4 @@
-import { Banner, Navbar } from "@/components";
+import { Banner, RowTech } from "@/components";
 import { Inter } from "next/font/google";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -6,7 +6,14 @@ const inter = Inter({ subsets: ["latin"] });
 export default function Home() {
   return (
     <>
-     <Banner />
+      <Banner />
+      <div className="container mx-auto">
+        <div className="p-4">
+          <div className="flex justify-center flex-wrap">
+            <RowTech />
+          </div>
+        </div>
+      </div>
     </>
   );
 }

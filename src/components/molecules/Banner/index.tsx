@@ -4,7 +4,7 @@ const Banner = () => {
     return (
         <>
             <div className="container mx-auto">
-                <div className="flex flex-col justify-around md:grid grid-cols-2 h-screen p-4">
+                <div className={["flex flex-col justify-around md:grid grid-cols-2 h-screen p-4", styles.screen].join(' ')}>
                     <div className="flex items-center">
                         <div>
                             <h1 className={styles.title}>I&apos;m Dimas Maulana</h1>
