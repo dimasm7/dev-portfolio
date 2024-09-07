@@ -9,10 +9,10 @@ export default function Home() {
       <Banner />
       <div className="container mx-auto">
         <div className="p-4">
-          <div className="pt-5">
+          <div className="pt-12">
             <SectionAbout />
           </div>
-          <div className="flex justify-center flex-wrap">
+          <div className="flex justify-center flex-wrap pt-12">
             <RowTech />
           </div>
         </div>

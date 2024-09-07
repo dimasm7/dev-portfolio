@@ -1,6 +1,6 @@
 import { IconProp } from "@fortawesome/fontawesome-svg-core";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { FunctionComponent, useState } from "react";
+import { CSSProperties, FunctionComponent, useState } from "react";
 
 interface IFaIconTech {
     name: IconProp
@@ -29,7 +29,7 @@ const FaIconTech:FunctionComponent<IFaIconTech> = ({name}) => {
                 '--fa-bounce-jump-scale-y': '1',
                 '--fa-bounce-land-scale-x': '1',
                 '--fa-bounce-land-scale-y': '1',
-              } as React.CSSProperties}
+              } as CSSProperties}
         />
     )
 }

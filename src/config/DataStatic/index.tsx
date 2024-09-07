@@ -1,4 +1,4 @@
-import { faGit, faHtml5, faCss3Alt, faPhp, faLaravel, faJs, faAngular, faReact, faNpm, faNode, faGithub, faGitlab, faBootstrap } from "@fortawesome/free-brands-svg-icons";
+import { faGit, faHtml5, faCss3Alt, faPhp, faLaravel, faJs, faAngular, faReact, faNpm, faNode, faGithub, faGitlab, faBootstrap, faLinkedin, faInstagram, faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 
 export const menus = [
     {
@@ -46,4 +46,22 @@ export const list_tech = [
   faGit,
   faGithub,
   faGitlab,
+]
+
+export const social_media = [
+  {
+    icon: faLinkedin,
+    link: 'https://www.linkedin.com/in/dimasmaulana7'
+  },
+  {
+    icon: faGithub,
+    link: 'https://github.com/dimasm7'
+  },
+  {
+    icon: faInstagram,
+    link: 'https://www.instagram.com/dimas.maulana_'
+  },{
+    icon: faWhatsapp,
+    link: 'https://wa.me/0895808582000'
+  }
 ]

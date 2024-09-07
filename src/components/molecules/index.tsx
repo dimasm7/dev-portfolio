@@ -3,6 +3,7 @@ import Layout from "./Layout";
 import Banner from "./Banner";
 import RowTech from "./RowTech";
 import SectionAbout from "./SectionAbout";
+import Footer from "./Footer";
 
 export {
     Navbar,
@@ -10,4 +11,5 @@ export {
     Banner,
     RowTech,
     SectionAbout,
+    Footer,
 }
