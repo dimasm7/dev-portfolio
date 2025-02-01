@@ -1,4 +1,4 @@
-import { Banner, RowTech, SectionAbout } from "@/components";
+import { Banner, RowTech, SectionAbout, SectionPortfolio } from "@/components";
 import { Inter } from "next/font/google";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -14,6 +14,9 @@ export default function Home() {
           </div>
           <div className="flex justify-center flex-wrap pt-12">
             <RowTech />
+          </div>
+          <div className="pt-12">
+            <SectionPortfolio />
           </div>
         </div>
       </div>

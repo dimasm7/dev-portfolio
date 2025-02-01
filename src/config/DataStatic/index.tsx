@@ -65,3 +65,21 @@ export const social_media = [
     link: 'https://wa.me/0895808582000'
   }
 ]
+
+export const portfolios = [
+  {
+    img_src: "/dummy/portfolio-1.png"
+  },
+  {
+    img_src: "/dummy/portfolio-2.png"
+  },
+  {
+    img_src: "/dummy/portfolio-5.png"
+  },
+  {
+    img_src: "/dummy/portfolio-4.png"
+  },
+  {
+    img_src: "/dummy/portfolio-6.png"
+  },
+]
