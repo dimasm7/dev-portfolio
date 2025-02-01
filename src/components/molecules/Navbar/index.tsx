@@ -1,7 +1,7 @@
 // components/Navbar.js
 import Link from 'next/link';
 import styles from './navbar.module.css'
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { BurgerMenu } from '@/components/atoms';
 import { menus } from '@/config';
@@ -12,6 +12,10 @@ const Navbar = () => {
   const handleStatusMenuBurger = (status:boolean) => {
     setIsOpen(status);
   }
+  
+  useEffect(() => {
+    setIsOpen(false);
+  }, [pathname]);
 
   return (
     <nav className="p-4 bg-white shadow-md fixed w-full left-0 top-0 z-10">
@@ -31,7 +35,7 @@ const Navbar = () => {
           }
         </div>
         <div className="md:hidden">
-          <BurgerMenu status={handleStatusMenuBurger} />
+          <BurgerMenu status={handleStatusMenuBurger} update={isOpen}/>
         </div>
       </div>
 
@@ -40,7 +44,15 @@ const Navbar = () => {
           {
             menus.map((menu, index) => {
               return (
-                <Link key={index} className={["block px-2 py-1 mb-3 tx-primary hover:text-white", styles.bgButton, (pathname == menu.path ? styles.menuActive : '')].join(' ')} href={menu.path}> {menu.name} </Link>
+                <Link 
+                  key={index} 
+                  className={[
+                    "block px-2 py-1 mb-3 tx-primary hover:text-white", 
+                    styles.bgButton, 
+                    (pathname == menu.path ? styles.menuActive : '')
+                  ].join(' ')} 
+                  href={menu.path}
+                > {menu.name} </Link>
               )
             })
           }
