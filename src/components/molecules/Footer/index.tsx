@@ -5,9 +5,9 @@ import Link from "next/link"
 
 const Footer = () => {
   return (
-    <div className={[styles.wrapper, "py-4"].join(' ')}>
+    <div className={[styles.wrapper, "px-8 py-4"].join(' ')}>
       <div className="container mx-auto">
-        <div className="p-4">
+        <div className="py-4">
           <div className="grid sm:grid-flow-col">
             <div className="mb-6 sm:mb-0">
               <h2 className="font-semibold text-xl">

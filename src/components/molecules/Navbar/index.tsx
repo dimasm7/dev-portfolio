@@ -18,7 +18,7 @@ const Navbar = () => {
   }, [pathname]);
 
   return (
-    <nav className="p-4 bg-white shadow-md fixed w-full left-0 top-0 z-10">
+    <nav className="px-8 py-4 bg-white shadow-md fixed w-full left-0 top-0 z-10">
       <div className="container mx-auto flex items-center justify-between">
         <div className="text-primary text-lg">
           <Link href="/">

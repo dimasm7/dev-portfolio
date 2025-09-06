@@ -6,8 +6,8 @@ export const menus = [
       name: 'Home'
     },
     {
-      path: '/project',
-      name: 'Project'
+      path: '/portfolios',
+      name: 'Portfolios'
     },
     {
       path: '/about',
@@ -68,18 +68,56 @@ export const social_media = [
 
 export const portfolios = [
   {
-    img_src: "/dummy/portfolio-1.png"
+    img_src: "/dummy/portfolio-1.png",
+    slug: "djarum-foundation"
   },
   {
-    img_src: "/dummy/portfolio-2.png"
+    img_src: "/dummy/portfolio-2.png",
+    slug: "neraca-ruang"
   },
   {
-    img_src: "/dummy/portfolio-5.png"
+    img_src: "/dummy/portfolio-5.png",
+    slug: "bluebird-group"
   },
   {
-    img_src: "/dummy/portfolio-4.png"
+    img_src: "/dummy/portfolio-4.png",
+    slug: "vica"
   },
   {
-    img_src: "/dummy/portfolio-6.png"
+    img_src: "/dummy/portfolio-6.png",
+    slug: "mld-spot"
+  },
+]
+
+export const portfolio_details = [
+  {
+    url: "https://www.djarumfoundation.org/",
+    img_src: "/dummy/portfolio-1.png",
+    slug: "djarum-foundation",
+    description: "Djarum Foundation adalah organisasi nirlaba di Indonesia yang berfokus pada lima bidang utama: sosial, pendidikan, olahraga, budaya, dan lingkungan. Melalui berbagai program tersebut, Djarum Foundation berkomitmen untuk berkontribusi pada kemajuan dan kesejahteraan masyarakat Indonesia secara berkelanjutan."
+  },
+  {
+    url: "https://neracaruang.com/",
+    img_src: "/dummy/portfolio-2.png",
+    slug: "neraca-ruang",
+    description: "description"
+  },
+  {
+    url: "https://www.bluebirdgroup.com/",
+    img_src: "/dummy/portfolio-5.png",
+    slug: "bluebird-group",
+    description: "description"
+  },
+  {
+    url: "https://www.vica.co.id/",
+    img_src: "/dummy/portfolio-4.png",
+    slug: "vica",
+    description: "description"
+  },
+  {
+    url: "https://www.mldspot.com/",
+    img_src: "/dummy/portfolio-6.png",
+    slug: "mld-spot",
+    description: "description"
   },
 ]
