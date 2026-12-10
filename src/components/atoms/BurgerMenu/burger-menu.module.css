@@ -25,7 +25,7 @@
 }
 .burgerMenuActive div:first-child, .burgerMenuActive div:last-child{
     transition: transform 0.4s, width 0.4s linear;
-    width: 20px;
+    width: 18px;
 }
 .burgerMenuActive div:first-child{
     transform: translateY(5px) rotate(45deg);

@@ -6,7 +6,7 @@ import Marquee from "react-fast-marquee"
 const RowTech = () => {
     const tech = list_tech;
     return (
-        <Marquee>
+        <Marquee gradient gradientColor="#ffffff" gradientWidth={80} pauseOnHover>
             <div className={styles.wrapperIcon}>
                 {
                     tech.map((name, index) => {

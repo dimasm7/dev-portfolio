@@ -1,7 +1,8 @@
 .title{
-    font-size: 32px;
+    font-size: clamp(2.2rem, 6vw, 3.75rem);
+    font-weight: 700;
+    line-height: 1.1;
 }
 .screen{
-    /* max-height: calc(1080px - 60px); */
     min-height: calc(100vh - 60px);
 }

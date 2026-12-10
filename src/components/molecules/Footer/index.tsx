@@ -1,6 +1,6 @@
 import { IconSocialMedia } from "@/components/atoms"
 import styles from "./footer.module.css"
-import { menus, social_media } from "@/config"
+import { menus, social_media, profile } from "@/config"
 import Link from "next/link"
 
 const Footer = () => {
@@ -11,11 +11,12 @@ const Footer = () => {
           <div className="grid sm:grid-flow-col">
             <div className="mb-6 sm:mb-0">
               <h2 className="font-semibold text-xl">
-                  AnaDev
+                  {profile.name}
               </h2>
-              <h3 className="mb-5 font-semibold text-2xl">
+              <h3 className="mb-5 font-semibold text-2xl text-gradient">
                   Crafting Web Excellence.
               </h3>
+              <div className="text-xl">
               {
                 social_media.map((media, key) => {
                   return (
@@ -23,6 +24,7 @@ const Footer = () => {
                   )
                 })
               }
+              </div>
             </div>
             <div>
               {
@@ -34,6 +36,7 @@ const Footer = () => {
               }
             </div>
           </div>
+          <p className="mt-6 text-sm text-slate-700">&copy; {new Date().getFullYear()} {profile.name}. Built with Next.js &amp; Tailwind CSS.</p>
         </div>
       </div>
     </div>

@@ -3,31 +3,41 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  --bg: #ffffff;
+  --accent: #FF2E89;
+  --accent-2: #FF2E89;
+  --accent-3: #FF2E89;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
+html {
+  scroll-behavior: smooth;
+  /* keep the scrollbar's space when the mobile menu locks scrolling, so the navbar doesn't shift */
+  scrollbar-gutter: stable;
 }
 
 body {
-  /* color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb)); */
+  background: var(--bg);
+  color: #1f2937;
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-.tx-primary{
+h1, h2, h3 {
+  font-family: var(--font-display), var(--font-body), system-ui, sans-serif;
   color: #030303;
+}
+
+::selection {
+  background: var(--accent);
+  color: #030303;
+}
+
+.tx-primary {
+  color: #030303;
+}
+
+section[id] {
+  scroll-margin-top: 80px;
 }
 
 @media (min-width: 1979px) {
@@ -40,4 +50,191 @@ body {
   .text-balance {
     text-wrap: balance;
   }
+}
+
+/* ---------- Text + surfaces ---------- */
+.text-gradient {
+  color: var(--accent);
+}
+
+.glass {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 18px -6px rgba(0, 0, 0, 0.12);
+}
+
+.section-title {
+  position: relative;
+  display: inline-block;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 700;
+  margin-bottom: 2rem;
+}
+.section-title::after {
+  content: "";
+  display: block;
+  height: 4px;
+  width: 56px;
+  margin-top: 10px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+/* ---------- Buttons ---------- */
+.btn-primary,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-weight: 600;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+.btn-primary {
+  color: #ffffff;
+  background: var(--accent);
+  box-shadow: 0 8px 30px -8px rgba(255, 46, 137, 0.6);
+}
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 36px -8px rgba(255, 46, 137, 0.8);
+}
+.btn-ghost {
+  color: #030303;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+}
+.btn-ghost:hover {
+  transform: translateY(-3px);
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* ---------- Scroll reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms);
+}
+.reveal.from-left { transform: translateX(-48px); }
+.reveal.from-right { transform: translateX(48px); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* ---------- Tilt card ---------- */
+.tilt-card {
+  position: relative;
+  transition: transform 0.2s ease-out, border-color 0.3s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.tilt-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 46, 137, 0.16), transparent 60%);
+}
+.tilt-card:hover::before { opacity: 1; }
+.tilt-card:hover { border-color: rgba(255, 46, 137, 0.45); }
+
+/* ---------- Typewriter caret ---------- */
+.caret {
+  display: inline-block;
+  width: 3px;
+  height: 1em;
+  margin-left: 4px;
+  vertical-align: -0.12em;
+  background: var(--accent);
+  animation: blink 1s steps(1) infinite;
+}
+
+/* ---------- Scroll progress ---------- */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  z-index: 50;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+  transition: width 0.1s linear;
+}
+
+/* ---------- Hero background ---------- */
+.hero-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.22;
+  animation: blob 14s ease-in-out infinite;
+  pointer-events: none;
+}
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+}
+.avatar-ring {
+  background: conic-gradient(from 0deg, var(--accent), #D2D2D7, var(--accent));
+  animation: spin-slow 8s linear infinite;
+}
+.float-slow { animation: float 6s ease-in-out infinite; }
+.float-slower { animation: float 8s ease-in-out infinite reverse; }
+
+/* ---------- Timeline ---------- */
+.timeline-line {
+  background: linear-gradient(to bottom, var(--accent), var(--accent-2), transparent);
+}
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+/* ---------- Chips ---------- */
+.chip {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: #030303;
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+.chip:hover {
+  transform: translateY(-3px) scale(1.05);
+  color: #030303;
+  background: rgba(255, 46, 137, 0.18);
+  border-color: rgba(255, 46, 137, 0.6);
+}
+
+@keyframes gradient-shift { to { background-position: 200% center; } }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes blob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(40px, -30px) scale(1.15); }
+  66% { transform: translate(-30px, 30px) scale(0.9); }
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.7); opacity: 0.9; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { animation: none !important; }
 }

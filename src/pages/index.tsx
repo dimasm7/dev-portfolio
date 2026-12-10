@@ -1,7 +1,4 @@
-import { Banner, RowTech, SectionAbout, SectionPortfolio } from "@/components";
-import { Inter } from "next/font/google";
-
-const inter = Inter({ subsets: ["latin"] });
+import { Banner, RowTech, SectionAbout, SectionContact, SectionExperience, SectionPortfolio, SectionSkills } from "@/components";
 
 const Home = () => {
   return (
@@ -9,14 +6,23 @@ const Home = () => {
       <Banner />
       <div className="container mx-auto">
         <div className="p-4">
-          <div className="pt-12">
+          <div className="pt-16">
             <SectionAbout />
           </div>
-          <div className="flex justify-center flex-wrap pt-12">
+          <div className="flex justify-center flex-wrap pt-8">
             <RowTech />
           </div>
           <div className="pt-12">
+            <SectionSkills />
+          </div>
+          <div className="pt-16">
             <SectionPortfolio />
+          </div>
+          <div className="pt-16">
+            <SectionExperience />
+          </div>
+          <div className="pt-16 pb-16">
+            <SectionContact />
           </div>
         </div>
       </div>

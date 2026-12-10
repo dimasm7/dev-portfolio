@@ -1,24 +1,17 @@
-"use client";
-
 import "@/styles/globals.css";
 import { Layout } from "@/components";
 import type { AppProps } from "next/app";
-import dynamic from "next/dynamic";
+import { Inter, Space_Grotesk } from "next/font/google";
 
-const ThemeProvider = dynamic(
-  async () => {
-    const mod = await import("@material-tailwind/react");
-    return mod.ThemeProvider;
-  },
-  { ssr: false }
-) as any;
+const body = Inter({ subsets: ["latin"], variable: "--font-body" });
+const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display" });
 
 export default function App({ Component, pageProps }: AppProps) {
   return (
-    <ThemeProvider>
+    <div className={`${body.variable} ${display.variable}`}>
       <Layout>
         <Component {...pageProps} />
       </Layout>
-    </ThemeProvider>
+    </div>
   )
 }
