@@ -1,12 +1,11 @@
-import { useParams } from "next/navigation";
+import type { GetStaticPaths, GetStaticProps } from "next";
 import { projects } from "@/config";
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/atoms";
 
-const Portfolio = () => {
-    const params = useParams();
-    const index = projects.findIndex(item => item.slug === params?.slug);
+const Portfolio = ({ slug }: { slug: string }) => {
+    const index = projects.findIndex(item => item.slug === slug);
     const project = index >= 0 ? projects[index] : undefined;
     const linked = projects.filter((p) => p.slug);
     const linkedIndex = linked.findIndex((p) => p.slug === project?.slug);
@@ -75,4 +74,13 @@ const Portfolio = () => {
         </div>
     )
 }
+export const getStaticPaths: GetStaticPaths = () => ({
+    paths: projects.filter((p) => p.slug).map((p) => ({ params: { slug: p.slug as string } })),
+    fallback: false,
+})
+
+export const getStaticProps: GetStaticProps = ({ params }) => ({
+    props: { slug: String(params?.slug) },
+})
+
 export default Portfolio
