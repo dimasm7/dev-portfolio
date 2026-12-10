@@ -3,8 +3,8 @@ import { faGit, faHtml5, faCss3Alt, faPhp, faLaravel, faJs, faAngular, faReact, 
 export const menus = [
   { path: '/', name: 'Home' },
   { path: '/#about', name: 'About' },
-  { path: '/#experience', name: 'Experience' },
   { path: '/portfolios', name: 'Portfolios' },
+  { path: '/#experience', name: 'Experience' },
   { path: '/#contact', name: 'Contact' },
 ]
 
