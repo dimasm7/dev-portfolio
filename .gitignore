@@ -34,3 +34,24 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# claude code (local tooling)
+.claude/
+
+# env files (selain contoh)
+.env
+.env.*
+!.env.example
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# logs & misc
+*.log
+pnpm-debug.log*
+.eslintcache
